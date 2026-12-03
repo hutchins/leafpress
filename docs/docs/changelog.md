@@ -12,6 +12,7 @@
 
 ### Internal
 
+- Upgraded PyQt6 to 6.12.1. Its type stubs give `pyqtSignal`'s new `arguments` parameter no default, so the four signal definitions in `ui/app.py` carry `# ty: ignore[missing-argument]` until that is fixed upstream. CI now type-checks with the `ui` extra installed (in the `ui` job), so errors like this show up in CI and not only in the local pre-commit hook
 - LaTeX importer: macro conversion is a dispatch table instead of a 120-line `if` chain. Macro/environment tables moved to `importer/tex_spec.py` and node/tabular helpers to `importer/tex_nodes.py`. Output is unchanged, checked against every LaTeX input in the test suite
 - `pipeline.py`: one table of output formats replaces six copy-pasted blocks, single-project and monorepo mode share one page-render loop, and `convert()` is split into small steps. `convert()` takes an optional `console`
 - Renderer error messages come from one rule table in `render_errors.py` instead of five near-identical functions

@@ -34,9 +34,6 @@ jobs:
           uv run ruff check .
           uv run ruff format --check .
 
-      - name: Type check
-        run: uvx ty@0.0.84 check
-
       - name: Audit dependencies for known vulnerabilities
         run: |
           uv export --all-extras --all-groups --no-hashes --no-emit-project \
@@ -70,7 +67,8 @@ jobs:
       - name: Scan history for secrets
         run: ./gitleaks git . --redact --no-banner
 
-  # Desktop UI tests need PyQt6 (the ui extra), which the test job doesn't install
+  # Desktop UI tests and the type check need PyQt6 (the ui extra), which the test
+  # job doesn't install. Without it, ty can't check ui/app.py against PyQt6's stubs.
   ui:
     runs-on: ubuntu-latest
     env:
@@ -87,6 +85,9 @@ jobs:
 
       - name: Install dependencies (with ui extra)
         run: uv sync --group dev --extra ui
+
+      - name: Type check
+        run: uvx ty@0.0.84 check
 
       - name: UI tests
         run: uv run pytest tests/test_ui.py -v -p no:cacheprovider
