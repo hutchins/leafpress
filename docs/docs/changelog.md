@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Security
+
+- Upgraded locked dependencies to clear new advisories (`pip-audit` reports none again): Pillow 13.0 (42 advisories, memory-safety bugs in its image decoders and encoders), GitPython 3.2.1 (option injection via `Remote.pull()` refspecs, submodule path checks), soupsieve 4.1 (CSS selector ReDoS and unbounded recursion), Brotli 1.2.1 (decoder buffer overflow), and certifi 2026.11.20 (distrusted eMudhra roots)
+- Raised minimum versions so fresh installs can't resolve to the vulnerable releases: `pillow>=13.0`, `gitpython>=3.2.1`
+
 ### Changed
 
 - **One footer for every format.** HTML, EPUB, and ODT now honor `footer.include_tag`, `include_commit`, `include_date`, `include_branch`, and `repo_url`, and use the same layout as PDF and DOCX (parts joined by ` - `, ending with `Made with LeafPress · leafpress.dev`). Previously they ignored those settings and showed the full version string. See [Branding → Footer](branding.md#footer)
