@@ -102,11 +102,10 @@ def _log_console(emit: Callable[[str], None]) -> Console:
 class ConvertWorker(QThread):
     """Runs the leafpress conversion pipeline in a background thread."""
 
-    # PyQt6 6.12's stubs give pyqtSignal's new `arguments` parameter no default, so
-    # ty flags every pyqtSignal(...) call. The calls are fine at runtime; drop the
-    # ignores once the stubs are fixed upstream.
-    log = pyqtSignal(str)  # ty: ignore[missing-argument]
-    finished = pyqtSignal(bool, str)  # success, message  # ty: ignore[missing-argument]
+    # `arguments=` names each signal's parameters. PyQt6 6.12's type stubs require
+    # it (they give it no default), and every PyQt6 we support (>=6.6) accepts it.
+    log = pyqtSignal(str, arguments=["text"])
+    finished = pyqtSignal(bool, str, arguments=["success", "message"])
 
     def __init__(
         self,
@@ -409,8 +408,8 @@ class LeafpressWindow(QMainWindow):
 class ImportWorker(QThread):
     """Runs a document import in a background thread."""
 
-    log = pyqtSignal(str)  # ty: ignore[missing-argument]
-    finished = pyqtSignal(bool, str)  # success, message  # ty: ignore[missing-argument]
+    log = pyqtSignal(str, arguments=["text"])
+    finished = pyqtSignal(bool, str, arguments=["success", "message"])
 
     def __init__(
         self,

@@ -17,6 +17,7 @@ brew install gitleaks   # needed by the hook (or see github.com/gitleaks/gitleak
 Working on the desktop app? Add the `ui` extra (`uv sync --group dev --extra ui`). Then
 `tests/test_ui.py` runs instead of being skipped, and `ty` checks `ui/app.py` against
 PyQt6's type stubs. Without PyQt6 installed it can't. CI type-checks with the `ui` extra.
+On a Mac, the locked PyQt6 (6.12) needs macOS 14 or later.
 
 ### WeasyPrint system dependencies (Linux/macOS)
 
