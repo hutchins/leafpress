@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Security
+
+- Upgraded locked dependencies to clear new advisories (`pip-audit` reports none again): Pillow 13.0 (42 advisories, memory-safety bugs in its image decoders and encoders), GitPython 3.2.1 (option injection via `Remote.pull()` refspecs, submodule path checks), soupsieve 4.1 (CSS selector ReDoS and unbounded recursion), Brotli 1.2.1 (decoder buffer overflow), and certifi 2026.11.20 (distrusted eMudhra roots)
+- Raised the Pillow and GitPython minimums (`pillow>=13.0`, `gitpython>=3.2.1`) so installs can't resolve to their vulnerable releases. There is no patched Pillow 12.x, hence the major-version minimum. soupsieve, Brotli, and certifi are indirect dependencies with no minimum of their own: the lockfile (Docker image, `uv sync`) pins the fixed versions, but a `pip install` into an environment that already has an older copy keeps it
+
 ### Changed
 
 - **One footer for every format.** HTML, EPUB, and ODT now honor `footer.include_tag`, `include_commit`, `include_date`, `include_branch`, and `repo_url`, and use the same layout as PDF and DOCX (parts joined by ` - `, ending with `Made with LeafPress · leafpress.dev`). Previously they ignored those settings and showed the full version string. See [Branding → Footer](branding.md#footer)
@@ -15,6 +20,7 @@
 - LaTeX importer: macro conversion is a dispatch table instead of a 120-line `if` chain. Macro/environment tables moved to `importer/tex_spec.py` and node/tabular helpers to `importer/tex_nodes.py`. Output is unchanged, checked against every LaTeX input in the test suite
 - `pipeline.py`: one table of output formats replaces six copy-pasted blocks, single-project and monorepo mode share one page-render loop, and `convert()` is split into small steps. `convert()` takes an optional `console`
 - Renderer error messages come from one rule table in `render_errors.py` instead of five near-identical functions
+- Dependabot no longer proposes new Python minor versions for the Docker base image (it had opened 3.13 → 3.15 while CI only tests 3.13). Digest updates for `python:3.13-slim` are still allowed
 
 ## 0.8.3 — 2026-09-27
 
